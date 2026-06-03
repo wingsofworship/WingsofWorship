@@ -91,7 +91,7 @@ h1, h2, h3, h4, h5, h6 {
   text-transform: uppercase;
 }
 
-h1 { font-size: clamp(3rem, 7vw, 6rem); }
+h1 { font-size: clamp(2.2rem, 7vw, 6rem); }
 h2 { font-size: clamp(2rem, 4.5vw, 3.5rem); }
 h3 { font-size: clamp(1.4rem, 2.5vw, 2rem); }
 
@@ -1000,6 +1000,14 @@ p {
 }
 
 @media (max-width: 768px) {
+  .navbar__logo img {
+    height: 50px;
+  }
+
+  .navbar.scrolled .navbar__logo img {
+    height: 40px;
+  }
+
   .navbar__links {
     display: none;
     position: fixed;
@@ -1040,6 +1048,10 @@ p {
     min-height: 600px;
   }
 
+  .hero__scroll-indicator {
+    display: none;
+  }
+
   .welcome__grid {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -1062,8 +1074,30 @@ p {
     grid-template-columns: 1fr;
   }
 
-  .instagram__grid {
-    grid-template-columns: repeat(3, 1fr);
+  .media__youtube-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .media__reels-row {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    margin-left: -20px;
+    margin-right: -20px;
+    padding: 10px 20px 20px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .media__reels-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .media__reel-item {
+    flex: 0 0 280px;
+    scroll-snap-align: start;
   }
 
   .footer__top {
@@ -1083,8 +1117,8 @@ p {
     max-width: 260px;
   }
 
-  .instagram__grid {
-    grid-template-columns: repeat(2, 1fr);
+  .media__reel-item {
+    flex: 0 0 250px;
   }
 
   .ministry-card {
